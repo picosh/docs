@@ -1,6 +1,6 @@
 ---
 title: pages
-description: Deploy static sites with a single command. rsync and you're live.
+description: deploy static sites with rsync
 keywords: [pico, pgs]
 toc: 2
 ---

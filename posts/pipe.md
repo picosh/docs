@@ -1,6 +1,6 @@
 ---
 title: pipe
-description: Pubsub without the infrastructure. Stream data between machines using SSH.
+description: pubsub without the infrastructure, stream data between machines using ssh
 keywords: [pico, pipe]
 toc: 2
 ---

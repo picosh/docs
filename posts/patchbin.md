@@ -1,6 +1,6 @@
 ---
 title: patchbin
-description: A pastebin for patches, supercharged for git collaboration
+description: pastebin for patches, supercharged for git collaboration
 keywords: [pico, patchbin, git, patches, pr]
 ---
 
@@ -46,7 +46,7 @@ You'll receive a link to view the patch request at `https://pr.pico.sh/{repo}/{t
 Anyone can pull down the latest patchset and apply it locally with `git am`:
 
 ```bash
-ssh pr.pico.sh print {repo}:{topic} | git am -3
+ssh pr.pico.sh pull {repo}:{topic} | git am -3
 ```
 
 ## Send follow-up changes

@@ -1,6 +1,6 @@
 ---
 title: prose
-description: Write your blog with markdown. rsync and you're live.
+description: publish your blog with markdown and rsync
 keywords: [pico, prose]
 toc: 2
 ---

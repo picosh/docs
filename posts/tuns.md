@@ -1,6 +1,6 @@
 ---
 title: tuns
-description: Host public web services on localhost using SSH
+description: host public web services on localhost using ssh
 keywords: [pico, tuns]
 toc: 1
 ---

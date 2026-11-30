@@ -90,7 +90,7 @@
           </span>
           <a href="/prose">[prose]</a>
         </h3>
-        <div>Publish your blog with markdown and <code>rsync</code></div>
+        <div>publish your blog with markdown and <code>rsync</code></div>
       </div>
 
       <div class="box">
@@ -146,10 +146,10 @@ Cya!</pre>
 
       <div class="box">
         <h3 class="mt-0">Git collaboration with patches</h3>
-        <p class="my">Submit a patch request to us:</p>
-        <pre class="cmd" style="max-width: 365px; overflow-x: scroll;">git format-patch main --stdout | ssh pr.pico.sh pr create {repo}</pre>
+        <p class="my">Submit a patch request:</p>
+        <pre class="cmd" style="max-width: 365px; overflow-x: scroll;">git format-patch main --stdout | ssh pr.pico.sh {repo}:{tag}</pre>
         <p class="my">Pull down and apply the latest patchset:</p>
-        <pre class="cmd">ssh pr.pico.sh print {prID} | git am -3</pre>
+        <pre class="cmd">ssh pr.pico.sh pull {repo}:{tag} | git am -3</pre>
         <p class="my">Web dashboard available at <strong>https://pr.pico.sh</strong></p>
       </div>
 
