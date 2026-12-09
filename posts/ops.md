@@ -28,15 +28,15 @@ To use pico.sh services, you agree that:
 
 # Code of Content Publication
 
-Content in pico.sh services is unfiltered **but** monitored. Users are free to publish any combination of words and pixels, with a few exceptions:
+Content in pico.sh services is unfiltered **but** monitored. Users are free to publish any combination of words and pixels (and are responsible for anything published by anyone they grant account access to), with a few exceptions:
 
 - Don't upload content if someone else might own the copyright to it
 - Don't upload gore
 - Don't upload "hate speech" (i.e. demeaning race, gender, age, religious or sexual orientation, etc.)
 - Don't upload material that is threatening, harassing, defamatory, or that encourages violence or crime
 - Don't upload illegal content, nudity, or adult sexual content
-- Don't upload content to spam users
-- Don't upload content to employ social engineering tactics in an effort to trick users
+- Don't upload spam or host spam sites
+- Don't upload phishing sites or employ social engineering tactics to trick users
 - Don't impersonate someone else
 
 If you do or if you do anything illegal, in addition to any other legal rights we may have, we will ban you, delete your content, and report you to the authorities if necessary.
