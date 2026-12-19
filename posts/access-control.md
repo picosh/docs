@@ -95,7 +95,7 @@ That cert can deploy the `blog` site on pgs, publish to the `deploys` topic on p
 
 | Scope                                                             | Allows                                                                                                                      |
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `pgs:read:<project>`                                              | Download files, list them, and open a web tunnel to the site                                                                |
+| `pgs:read:<project>`                                              | Download files and list them                                                                                                |
 | `pgs:deploy:<project>`                                            | Also upload and delete files, and `link`, `unlink`, `rm`, `retain`, `prune` and `cache`                                     |
 | `prose:read:<file>`, `pastes:read:<file>`, `feeds:read:<file>`    | Download and list                                                                                                           |
 | `prose:write:<file>`, `pastes:write:<file>`, `feeds:write:<file>` | Also upload, rename and delete, and `rm` and `run` on feeds                                                                 |

@@ -95,8 +95,8 @@ ssh pgs.sh prune prefix
 # doesn't count linked projects
 ssh pgs.sh retain prefix -n 3
 
-# set project to private to only you and matching public keys
-ssh pgs.sh acl project-x --type pubkeys --acl sha256:xxx
+# require a password to view the site
+ssh pgs.sh acl project-x --type http-pass --acl {pass}
 
 # clear the http cache for a project
 ssh pgs.sh cache project-x
@@ -367,27 +367,19 @@ Upgrade
 
 Restrict access to projects—perfect for sharing staging sites with your team before launch.
 
-We have three options:
+We have four options:
 
 - public (default)
-- pubkeys (list of sha256 public keys to give read access to)
-- pico (list of pico users to grant read access to)
+- private (not served on the web)
+- http-pass (one password for every visitor)
+- http-basic (a username and password for each visitor)
 
 ```bash
-# access to anyone with a public key
-ssh pgs.sh acl project-x --type pubkeys
-
-# access only to public keys provided
-ssh pgs.sh acl project-x --type pubkeys --acl sha256:xxx --acl sha256:yyy
-
-# access to anyone with a pico account
-ssh pgs.sh acl project-x --type pico
-
-# access only to pico users provided
-ssh pgs.sh acl project-x --type pico --acl antonio --acl erock
-
 # access to anyone
 ssh pgs.sh acl project-x --type public
+
+# only you, by copying the files
+ssh pgs.sh acl project-x --type private
 
 # access site with a password
 ssh pgs.sh acl project-x --type http-pass --acl {pass}
@@ -399,17 +391,6 @@ ssh pgs.sh acl project-x --type http-basic --acl alice:{pass} --acl bob:{pass}
 Passwords can be up to 72 bytes. A visitor who enters the password stays logged in for 24 hours, and changing the password logs everyone out.
 
 `http-basic` uses the browser's own login prompt, and tools like `curl -u alice:{pass}` work too. Setting the access list again replaces every user, and logs everyone out.
-
-To connect to a private project:
-
-```bash
-ssh -L 1337:localhost:80 -N {subdomain}@pgs.sh
-
-# for example our pico UI is only available through an SSH tunnel:
-ssh -L 1337:localhost:80 -N pico-ui@pgs.sh
-```
-
-Then open your browser to http://localhost:1337
 
 # Single-Page Applications
 
@@ -438,7 +419,7 @@ See our [custom domains](#custom-domains) section.
 
 # Private projects
 
-We support private projects that is only accessible through a web tunnel or by copying the files. Think of this more as private object storage. Private projects are set automatically when the project is prefixed with `private-`. These projects can never have their ACL modified after creation, they will always be private.
+We support private projects that are only accessible by copying the files. Think of this more as private object storage. Set it with `ssh pgs.sh acl project-x --type private`, or prefix the project name with `private-`. Projects with the prefix can never have their ACL modified after creation, they will always be private.
 
 # Require password to access site
 
