@@ -3,7 +3,7 @@
 <html lang="en">
   <head>
     <title>{{template "title" .}} · pico.sh</title>
-    <meta charset='utf-8'>
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
     <meta name="keywords" content="pico, pico.sh, hacker, labs, services">
@@ -12,13 +12,12 @@
     <link href="/logo.png" rel="icon" sizes="any" type="image/png">
 
     <link rel="stylesheet" href="/syntax.css?v={{.CacheId}}">
-    <link rel="stylesheet" href="/smol.css?v={{.CacheId}}">
     <link rel="stylesheet" href="/main.css?v={{.CacheId}}">
+    <script src="/copy.js?v={{.CacheId}}" defer></script>
     {{template "meta" .}}
   </head>
 
-  <body {{template "attrs" .}}>
-    <div class="debug-grid"></div>
+  <body>
     {{template "body" .}}
   </body>
 </html>

@@ -208,17 +208,6 @@ func main() {
 			},
 
 			{
-				Text: "X",
-				Children: []*pdocs.Sitemap{
-					{
-						Text: "Styles",
-						Href: "/styles",
-						Page: pager("styles.md"),
-					},
-				},
-			},
-
-			{
 				Text: "About",
 				Children: []*pdocs.Sitemap{
 					{

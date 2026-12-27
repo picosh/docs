@@ -1,27 +1,25 @@
 {{define "toc"}}
-<div class="sitemap-grid">
+<div class="cards">
 {{range .Sitemap.Children -}}
   {{if .Children}}
-  <div class="sitemap-card">
-    <div class="sidebar-header mono text-sm text-grey font-bold">[{{.Text}}]</div>
-    <ul class="sitemap-tree mono list-none" style="padding-left: 0; margin: 0;">
+  <section class="box">
+    <div class="sidebar-title">{{.Text}}</div>
+    <ul>
     {{range .Children -}}
-      <li class="sitemap-page-item">
-        <span class="text-grey">></span> <a href="{{.GenHref}}" class="font-bold">{{.Text}}</a>
+      <li>
+        <a href="{{.GenHref}}">{{.Text}}</a>
 
         {{if .Children}}
-        <ul class="list-none sitemap-heading-list">
+        <ul>
         {{range .Children}}
-          <li>
-            <span class="text-grey">#</span> <a href="{{.GenHref}}">{{.Text}}</a>
-          </li>
+          <li><a href="{{.GenHref}}">{{.Text}}</a></li>
         {{end}}
         </ul>
         {{end}}
       </li>
     {{- end}}
     </ul>
-  </div>
+  </section>
   {{end}}
 {{- end}}
 </div>

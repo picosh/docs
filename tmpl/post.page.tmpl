@@ -6,45 +6,39 @@
 <meta name="description" content="{{.Data.Description}}">
 {{end}}
 
-{{define "attrs"}}class="post-container"{{end}}
-
 {{define "body"}}
 {{template "nav" .}}
 
-<div class="post-group">
-  <aside class="toc-pane">
-    {{if .Data.TocHtml}}
-    <div class="sidebar-header mono text-sm text-grey">[OUTLINE]</div>
-    <div class="toc">
-      {{.Data.TocHtml}}
-    </div>
-    {{end}}
-  </aside>
+<main data-layout="doc">
+  <nav class="sidebar doc-nav" aria-label="Documentation">
+    {{template "sitemap-footer" .}}
+  </nav>
 
-  <main class="post">
-    <h1 class="m-0 flex items-center">
-      {{if .Cur.Data}}
-        <div class="logo-md" style="margin-right: 9px;">
-          {{template "logo" .Cur.Data.Src}}
-        </div>
-      {{end}}
-      {{.Data.Title}}
-    </h1>
-    <p class="m-0 mono">{{.Data.Description}}</p>
+  <article>
+    <header>
+      <h1 class="flex items-center gap">
+        {{if .Cur.Data}}
+          <img src="{{.Cur.Data.Src}}" alt="" class="logo-md">
+        {{end}}
+        {{.Data.Title}}
+      </h1>
+      {{if .Data.Description}}<p>{{.Data.Description}}</p>{{end}}
+    </header>
 
-    <hr />
-
-    <article class="md">
+    <div class="md">
       {{.Data.Html}}
-    </article>
+    </div>
 
     {{template "pager" .}}
-    {{template "footer" .}}
-  </main>
+  </article>
 
-  <aside class="sitemap-pane">
-    {{template "sitemap-footer" .}}
+  <aside class="sidebar doc-outline" aria-label="Outline">
+    {{if .Data.TocHtml}}
+    <div class="sidebar-title">outline</div>
+    {{.Data.TocHtml}}
+    {{end}}
   </aside>
-</div>
+</main>
 
+{{template "footer" .}}
 {{end}}
