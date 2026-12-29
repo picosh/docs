@@ -20,6 +20,6 @@ if [ -z "$SHA_SHORT" ]; then
 fi
 PROJECT="docs-$SHA_SHORT"
 
-pici step upload -- rsync -rvz --checksum --delete ./public/ "pgs.sh:/$PROJECT"
-pici step link -- ssh pgs.sh link docs-prod --to "$PROJECT" --write
-pici step retain -- ssh pgs.sh retain docs- -n 3 --write
+pici step upload -- rsync -rvz --checksum --delete ./public/ "p.pgs:/$PROJECT"
+pici step link -- ssh p.pgs link docs-prod --to "$PROJECT" --write
+pici step retain -- ssh p.pgs retain docs- -n 3 --write
